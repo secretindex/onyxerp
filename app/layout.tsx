@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AppsProvider } from "@/Context/AppsContext";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,59 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AppsProvider>
+          <div className="flex flex-col flex-1 items-center text-white justify-center font-sans animated-background bg-linear-to-br from-[#212121] via-[#323232] to-[#272727]">
+            <main className="flex h-3/4 w-2/5 flex-col rounded-md shadow-xl items-center justify-between py-4 px-8 bg-zinc-800 sm:items-start">
+              <div className="flex flex-col gap-1">
+                <h1 className="text-4xl font-bold text-center hidden">
+                  OnyxERP
+                </h1>
+                <Image
+                  src="https://static.onyxerp.com.br/img/logo-onyxerp-invertido.svg"
+                  alt="OnyxERP"
+                  width={180}
+                  height={80}
+                />
+                <span className="text-sm text-gray-300">
+                  Soluções modernas para o serviço público
+                </span>
+                <span className="text-xs text-gray-400">
+                  BRA Tecnologia e Futura Tecnologia para RPPS
+                </span>
+              </div>
+              <hr className="w-full border-gray-600 my-3" />
+              {children}
+            </main>
+            <div className="flex flex-row gap-4 items-center absolute bottom-4">
+              <a
+                href="https://www.futuratec.srv.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="https://www.onyxerp.com.br/img/futura_logo_branco.75d4d5cd.svg"
+                  alt="OnyxERP"
+                  width={100}
+                  height={80}
+                />
+              </a>
+              <a
+                href="https://www.braconsultoria.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="https://www.onyxerp.com.br/img/bra_logo_branco.6b32e208.svg"
+                  alt="OnyxERP"
+                  width={100}
+                  height={80}
+                />
+              </a>
+            </div>
+          </div>
+        </AppsProvider>
+      </body>
     </html>
   );
 }
