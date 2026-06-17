@@ -11,7 +11,6 @@ export default function Home() {
             Conheça as nossas aplicações e saiba o que elas podem fazer por você
           </h2>
         </div>
-        {/* Fazer uma seção com os círculos + logo dos aplicativos e botar em fileira. Se tiver muitos, ter a opção de scroll */}
         <List />
       </section>
       <section className="flex flex-col gap-2">
